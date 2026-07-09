@@ -1,9 +1,7 @@
 # TEST PREMIERE COMPETITION KAGGLE
 # Apprentissage et test outil, site, et fonctionnement projet  
 
-# ============================================================
-# TITANIC KAGGLE - VERSION SIMPLE ET PROPRE
-# ============================================================
+# TITANIC KAGGLE
 
 import pandas as pd
 import numpy as np
@@ -13,9 +11,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
 
 
-# ============================================================
-# 1. CHARGER LES DONNÉES
-# ============================================================
+# 1. Charger les donnees
 
 train = pd.read_csv("/kaggle/input/competitions/titanic/train.csv")
 test = pd.read_csv("/kaggle/input/competitions/titanic/test.csv")
@@ -25,17 +21,13 @@ print("Test shape:", test.shape)
 
 display(train.head())
 
-# ============================================================
-# 2. COPIER LES DONNÉES POUR ÉVITER DE MODIFIER LES ORIGINAUX
-# ============================================================
+# 2. Copier les donnes pour eviter de modifier les fichiers originaux
 
 train_data = train.copy()
 test_data = test.copy()
 
 
-# ============================================================
-# 3. FEATURE ENGINEERING
-# ============================================================
+# 3. Features engineering
 
 # Taille de la famille à bord
 train_data["FamilySize"] = train_data["SibSp"] + train_data["Parch"] + 1
@@ -71,9 +63,7 @@ test_data["Title"] = test_data["Title"].replace({
 })
 
 
-# ============================================================
-# 4. GÉRER LES VALEURS MANQUANTES
-# ============================================================
+# 4. Gerer les valeurs manquantes
 
 # Age : on remplace par la médiane
 train_data["Age"] = train_data["Age"].fillna(train_data["Age"].median())
@@ -88,9 +78,7 @@ train_data["Embarked"] = train_data["Embarked"].fillna(train_data["Embarked"].mo
 test_data["Embarked"] = test_data["Embarked"].fillna(test_data["Embarked"].mode()[0])
 
 
-# ============================================================
-# 5. CHOISIR LES FEATURES
-# ============================================================
+# 5. Choisir les features necessaires et utiles
 
 features = [
     "Pclass",
@@ -110,10 +98,7 @@ y = train_data["Survived"]
 X_test = test_data[features]
 
 
-
-# ============================================================
-# 6. ENCODER LES VARIABLES TEXTE
-# ============================================================
+# 6. Encoder les variables texte
 
 X = pd.get_dummies(X, columns=["Sex", "Embarked", "Title"])
 X_test = pd.get_dummies(X_test, columns=["Sex", "Embarked", "Title"])
@@ -125,9 +110,7 @@ print("X shape:", X.shape)
 print("X_test shape:", X_test.shape)
 
 
-# ============================================================
-# 7. TRAIN / VALIDATION SPLIT
-# ============================================================
+# 7. Train / validation split
 
 X_train, X_valid, y_train, y_valid = train_test_split(
     X,
@@ -137,9 +120,7 @@ X_train, X_valid, y_train, y_valid = train_test_split(
 )
 
 
-# ============================================================
-# 8. MODÈLE RANDOM FOREST
-# ============================================================
+# 8. Modele Random Forest
 # Utilisation de Random Forest car : 
 # - donnees petites < 800
 # - donnees tabulaires (pas d'images ni de textes)
@@ -158,9 +139,7 @@ accuracy = accuracy_score(y_valid, valid_predictions)
 print("Validation accuracy:", accuracy)
 
 
-# ============================================================
-# 9. ENTRAÎNER LE MODÈLE FINAL SUR TOUT LE TRAIN
-# ============================================================
+# 9. Entrainer le modele finale sur le fichier train
 
 final_model = RandomForestClassifier(
     n_estimators=200,
@@ -171,16 +150,12 @@ final_model = RandomForestClassifier(
 final_model.fit(X, y)
 
 
-# ============================================================
-# 10. PRÉDIRE SUR LE TEST SET
-# ============================================================
+# 10. Predire sur le test : test
 
 final_predictions = final_model.predict(X_test)
 
 
-# ============================================================
-# 11. CRÉER LE FICHIER DE SOUMISSION
-# ============================================================
+# 11. Creer le fichier de la soumission
 
 submission = pd.DataFrame({
     "PassengerId": test_data["PassengerId"],
